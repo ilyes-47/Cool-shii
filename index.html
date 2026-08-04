@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ts one</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1e1b4b, #7c3aed, #db2777);
+    background-size: 200% 200%;
+    animation: bgShift 8s ease infinite;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: white;
+    text-align: center;
+    padding: 20px;
+  }
+  @keyframes bgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 24px;
+    padding: 40px 30px;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  h1 {
+    font-size: 1.5rem;
+    line-height: 1.4;
+    margin-bottom: 30px;
+  }
+  .btn-row {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  button {
+    border: none;
+    border-radius: 14px;
+    padding: 14px 28px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: inherit;
+  }
+  #yesBtn {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: white;
+    transform: scale(1);
+  }
+  #yesBtn:hover { filter: brightness(1.1); }
+  #noBtn {
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    color: white;
+    transition: opacity 1.2s ease, transform 1.2s ease;
+  }
+  .hidden { display: none !important; }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .opt-btn {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #1e1b4b;
+    padding: 16px;
+    font-size: 1rem;
+    border-radius: 14px;
+    text-align: left;
+  }
+  .opt-btn:hover { transform: translateY(-2px) scale(1.02); filter: brightness(1.05); }
+  #message {
+    margin-top: 24px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    min-height: 30px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.4s ease;
+  }
+  #message.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .hint {
+    margin-top: 16px;
+    font-size: 0.85rem;
+    opacity: 0.6;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <div id="screen1">
+    <h1>i wanted to do ts one cus it's cool.<br>So do you want?</h1>
+    <div class="btn-row">
+      <button id="yesBtn">yes</button>
+      <button id="noBtn">no</button>
+    </div>
+    <div class="hint" id="hint"></div>
+  </div>
+
+  <div id="screen2" class="hidden">
+    <h1>why am i so cool? (Ur pov)</h1>
+    <div class="options">
+      <button class="opt-btn" data-msg="well you can't imagine how i see your unbelieveble one">my Amazing personality</button>
+      <button class="opt-btn" data-msg="i couldn't even describe yours">my tuff appearance</button>
+      <button class="opt-btn" data-msg="DAMN YOU ARE AN ELITE MA NGA">bcs of my big biceps</button>
+    </div>
+    <div id="message"></div>
+  </div>
+
+</div>
+
+<script>
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+  const hint = document.getElementById('hint');
+  const screen1 = document.getElementById('screen1');
+  const screen2 = document.getElementById('screen2');
+  const message = document.getElementById('message');
+
+  let yesClicks = 0;
+  let noClicks = 0;
+
+  yesBtn.addEventListener('click', () => {
+    yesClicks++;
+    const scale = 1 + yesClicks * 0.5;
+    yesBtn.style.transform = `scale(${scale})`;
+    yesBtn.style.padding = `${14 + yesClicks * 6}px ${28 + yesClicks * 10}px`;
+    yesBtn.style.fontSize = `${1.1 + yesClicks * 0.3}rem`;
+
+    if (yesClicks < 3) {
+      hint.textContent = `click it ${3 - yesClicks} more time${3 - yesClicks > 1 ? 's' : ''}...`;
+    } else {
+      setTimeout(() => {
+        screen1.classList.add('hidden');
+        screen2.classList.remove('hidden');
+      }, 300);
+    }
+  });
+
+  noBtn.addEventListener('click', () => {
+    noClicks++;
+    const opacity = Math.max(0, 1 - noClicks * 0.34);
+    noBtn.style.opacity = opacity;
+    noBtn.style.transform = `scale(${1 - noClicks * 0.15})`;
+    if (opacity <= 0) {
+      noBtn.disabled = true;
+      noBtn.style.pointerEvents = 'none';
+    }
+  });
+
+  document.querySelectorAll('.opt-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      message.textContent = btn.getAttribute('data-msg');
+      message.classList.remove('show');
+      void message.offsetWidth; // restart animation
+      message.classList.add('show');
+    });
+  });
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ts one</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1e1b4b, #7c3aed, #db2777);
+    background-size: 200% 200%;
+    animation: bgShift 8s ease infinite;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: white;
+    text-align: center;
+    padding: 20px;
+  }
+  @keyframes bgShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 24px;
+    padding: 40px 30px;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  h1 {
+    font-size: 1.5rem;
+    line-height: 1.4;
+    margin-bottom: 30px;
+  }
+  .btn-row {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  button {
+    border: none;
+    border-radius: 14px;
+    padding: 14px 28px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: inherit;
+  }
+  #yesBtn {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: white;
+    transform: scale(1);
+  }
+  #yesBtn:hover { filter: brightness(1.1); }
+  #noBtn {
+    background: linear-gradient(135deg, #ef4444, #b91c1c);
+    color: white;
+    transition: opacity 1.2s ease, transform 1.2s ease;
+  }
+  .hidden { display: none !important; }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 10px;
+  }
+  .opt-btn {
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    color: #1e1b4b;
+    padding: 16px;
+    font-size: 1rem;
+    border-radius: 14px;
+    text-align: left;
+  }
+  .opt-btn:hover { transform: translateY(-2px) scale(1.02); filter: brightness(1.05); }
+  #message {
+    margin-top: 24px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    min-height: 30px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.4s ease;
+  }
+  #message.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .hint {
+    margin-top: 16px;
+    font-size: 0.85rem;
+    opacity: 0.6;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+  <div id="screen1">
+    <h1>i wanted to do ts one cus it's cool.<br>So do you want?</h1>
+    <div class="btn-row">
+      <button id="yesBtn">yes</button>
+      <button id="noBtn">no</button>
+    </div>
+    <div class="hint" id="hint"></div>
+  </div>
+
+  <div id="screen2" class="hidden">
+    <h1>why am i so cool? (Ur pov)</h1>
+    <div class="options">
+      <button class="opt-btn" data-msg="well you can't imagine how i see your unbelieveble one">my Amazing personality</button>
+      <button class="opt-btn" data-msg="i couldn't even describe yours">my tuff appearance</button>
+      <button class="opt-btn" data-msg="DAMN YOU ARE AN ELITE MA NGA">bcs of my big biceps</button>
+    </div>
+    <div id="message"></div>
+  </div>
+
+</div>
+
+<script>
+  const yesBtn = document.getElementById('yesBtn');
+  const noBtn = document.getElementById('noBtn');
+  const hint = document.getElementById('hint');
+  const screen1 = document.getElementById('screen1');
+  const screen2 = document.getElementById('screen2');
+  const message = document.getElementById('message');
+
+  let yesClicks = 0;
+  let noClicks = 0;
+
+  yesBtn.addEventListener('click', () => {
+    yesClicks++;
+    const scale = 1 + yesClicks * 0.5;
+    yesBtn.style.transform = `scale(${scale})`;
+    yesBtn.style.padding = `${14 + yesClicks * 6}px ${28 + yesClicks * 10}px`;
+    yesBtn.style.fontSize = `${1.1 + yesClicks * 0.3}rem`;
+
+    if (yesClicks < 3) {
+      hint.textContent = `click it ${3 - yesClicks} more time${3 - yesClicks > 1 ? 's' : ''}...`;
+    } else {
+      setTimeout(() => {
+        screen1.classList.add('hidden');
+        screen2.classList.remove('hidden');
+      }, 300);
+    }
+  });
+
+  noBtn.addEventListener('click', () => {
+    noClicks++;
+    const opacity = Math.max(0, 1 - noClicks * 0.34);
+    noBtn.style.opacity = opacity;
+    noBtn.style.transform = `scale(${1 - noClicks * 0.15})`;
+    if (opacity <= 0) {
+      noBtn.disabled = true;
+      noBtn.style.pointerEvents = 'none';
+    }
+  });
+
+  document.querySelectorAll('.opt-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      message.textContent = btn.getAttribute('data-msg');
+      message.classList.remove('show');
+      void message.offsetWidth; // restart animation
+      message.classList.add('show');
+    });
+  });
+</script>
+
+</body>
+</html>
